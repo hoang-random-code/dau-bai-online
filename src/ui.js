@@ -100,7 +100,7 @@ function askBox() {
     const can = [...acts.values()].some(L => r.type === 'main' || L.some(([a]) => a.a === 'atk')); return `<div class="ask"><div class="msg">${r.type === 'battle' ? (can ? 'Chạm quái thú viền vàng để tấn công' : 'Không còn quái thú nào tấn công được') : 'Lượt của bạn: chạm lá bài viền vàng để dùng'}</div><div class="btns">${B}</div></div>`;
   }
   if (r.type === 'cards') { const one = r.max === 1; return `<div class="ask"><div class="msg">${txt(r.msg)}${src}${one ? '' : `<small>Đã chọn ${sel.length}, cần ${r.min === r.max ? r.min : `${r.min} đến ${r.max}`}</small>`}</div><div class="strip">${r.cards.map((c, i) => mini(c, i, sel.includes(i))).join('')}</div><button class="btn go wide" data-do="ok" ${sel.length >= r.min && sel.length <= r.max ? '' : 'disabled'}>Xác nhận</button></div>`; }
-  if (r.type === 'chain' || r.type === 'trig') { const last = V.chain[V.chain.length - 1]; return `<div class="ask"><div class="msg">${r.type === 'trig' ? esc(r.msg) : last ? `${last.p === V.me ? 'Bạn' : 'Đối thủ'} kích hoạt ${esc(CARDS[last.id].name)}. Bạn đáp lại không?` : `${WHY[r.win] || 'Bạn có thể đáp lại'}. Kích hoạt gì không?`}</div><div class="strip">${r.acts.map((a, i) => `<div class="it" style="width:104px"><button class="it" style="width:100%" data-do="ans" data-i="${i}"><div class="pick">${face(a.card.id)}</div>${a.label ? esc(a.label) : 'Kích hoạt'}</button><button class="info" data-do="card" data-id="${a.card.id}" aria-label="Đọc hiệu ứng">i</button></div>`).join('')}</div>${r.pass ? `<button class="btn wide" data-do="ans" data-i="-1">Bỏ qua</button>` : ''}</div>`; }
+  if (r.type === 'chain' || r.type === 'trig') { const last = V.chain[V.chain.length - 1]; return `<div class="ask"><div class="msg">${r.type === 'trig' ? esc(r.msg) : last ? `${last.p === V.me ? 'Bạn' : 'Đối thủ'} kích hoạt ${esc(CARDS[last.id].name)}. Bạn đáp lại không?` : `${WHY[r.win] || 'Bạn có thể đáp lại'}. Kích hoạt gì không?`}</div><div class="strip">${r.acts.map((a, i) => `<div class="it wd"><button class="it" style="width:100%" data-do="ans" data-i="${i}"><div class="pick">${face(a.card.id)}</div>${a.label ? esc(a.label) : 'Kích hoạt'}</button><button class="info" data-do="card" data-id="${a.card.id}" aria-label="Đọc hiệu ứng">i</button></div>`).join('')}</div>${r.pass ? `<button class="btn wide" data-do="ans" data-i="-1">Bỏ qua</button>` : ''}</div>`; }
   if (r.type === 'yn') return `<div class="ask"><div class="msg">${txt(r.msg)}${src}</div><div class="btns"><button class="btn go" data-do="ans" data-i="1">Có</button><button class="btn" data-do="ans" data-i="0">Không</button></div></div>`;
   if (r.type === 'opt') return `<div class="ask"><div class="msg">${txt(r.msg)}</div><div class="opts">${r.labels.map((l, i) => `<button class="btn" data-do="ans" data-i="${i}">${txt(l)}${r.uids && r.uids[i] ? stats(r.uids[i]) : ''}</button>`).join('')}</div></div>`;
   return '';
@@ -109,7 +109,7 @@ const find = u => { for (const x of V.pl) for (const c of [...x.mz, ...x.sz, x.f
 const stats = u => { const c = find(u); return c && 'a' in c && c.up ? ` · ${c.pos === 'atk' ? 'Thế công, ATK ' + c.a : 'Thế thủ, DEF ' + c.d}` : c && c.pos === 'def' ? ' · Thế thủ' : ''; };
 function duel() {
   const me = V.me < 0 ? 0 : V.me, op = 1 - me, A = V.pl[me], B = V.pl[op], rev = a => a.slice().reverse(); prep(); const key = S.rq + (V.req ? V.req.type : ''); if (key !== selKey) { selKey = key; sel = []; }
-  return `<div class="duel"><div class="bar" style="padding:3px 8px"><span class="who" style="font-weight:600;font-size:13px">Lượt ${V.turn}: ${esc(S.seats[V.tp].name)}</span><button class="chip" data-do="log">Nhật ký</button>${V.me >= 0 ? `<button class="chip" data-do="menu">Tùy chọn</button>` : '<span class="chip">Đang xem</span>'}</div>
+  return `<div class="duel${V.req && ['cards', 'chain', 'trig'].includes(V.req.type) && !room.pend ? ' pr' : ''}"><div class="bar" style="padding:3px 8px"><span class="who" style="font-weight:600;font-size:13px">Lượt ${V.turn}: ${esc(S.seats[V.tp].name)}</span><button class="chip" data-do="log">Nhật ký</button>${V.me >= 0 ? `<button class="chip" data-do="menu">Tùy chọn</button>` : '<span class="chip">Đang xem</span>'}</div>
 ${bar(op, 'op')}<div class="rows"><div class="row">${rev(B.sz).map(c => zone(c, 1)).join('')}</div><div class="row">${rev(B.mz).map(c => zone(c)).join('')}</div>
 <div class="mid">${fz(op)}<div class="ph"><b>${PH[V.ph] || ''}</b><small>${V.over ? 'Ván đấu kết thúc' : V.tp === V.me ? 'Lượt của bạn' : `Lượt của ${esc(S.seats[V.tp].name)}`}</small></div>${fz(me)}</div>
 <div class="row">${A.mz.map(c => zone(c)).join('')}</div><div class="row">${A.sz.map(c => zone(c, 1)).join('')}</div></div>
@@ -140,12 +140,17 @@ function runToast() { const t = toasts.shift(), el = $('#toast'); if (!t) { toas
 
 // ---------- render ----------
 let redeck = false;
+function fit() { // card size from the space that is really free
+  const d = $('.duel'), r = d && d.querySelector('.rows'); if (!r || !r.clientHeight) return; const h = r.clientHeight - r.querySelector('.mid').offsetHeight - 24;
+  d.style.setProperty('--cw', Math.max(32, Math.min(d.clientWidth * .174, 92, h / 4.36)).toFixed(1) + 'px');
+}
+window.addEventListener('resize', fit);
 function render() {
   const hs = $('#hand') ? $('#hand').scrollLeft : 0, y = window.scrollY, ae = document.activeElement && document.activeElement.id;
   if (!room) { app.innerHTML = (P[page] || P.home)(); return; }
   S = room.snap(); if (!S) { app.innerHTML = `<div class="page"><div class="top"><button class="btn sm" data-do="leave">Rời phòng</button><h2>Đang vào phòng</h2></div><div class="panel"><p><span class="dot${room.up ? ' on' : ''}"></span>${room.up ? 'Đã có mạng, đang tìm máy của chủ phòng.' : 'Đang kết nối…'}</p>${slow()}<p>Nếu chờ lâu, hãy nhắn chủ phòng mở lại trang game.</p></div></div>`; return; }
   V = S.view; if (S.st === 'lobby' || !V || (redeck && S.st === 'over')) { app.innerHTML = lobby(S); lastLog = 0; window.scrollTo(0, y); return; }
-  redeck = false; app.innerHTML = duel(); if ($('#hand')) $('#hand').scrollLeft = hs; news(); if (sheet && sheet[0] === 'c' && V.req) { /* keep the open card, refresh its buttons */ const u = +sheet.slice(1); if (find(u)) cardSheet(u); else closeSheet(); }
+  redeck = false; app.innerHTML = duel(); fit(); if ($('#hand')) $('#hand').scrollLeft = hs; news(); if (sheet && sheet[0] === 'c' && V.req) { /* keep the open card, refresh its buttons */ const u = +sheet.slice(1); if (find(u)) cardSheet(u); else closeSheet(); }
 }
 let rq = 0; const later = () => { if (!rq) rq = requestAnimationFrame(() => { rq = 0; render(); }); };
 function send(i) { closeSheet(); const r = S.rq; if (!V.req) return; room.answer(r, i); later(); }
