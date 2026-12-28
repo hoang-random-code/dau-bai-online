@@ -1,6 +1,6 @@
 export const RULES = [
   ['Mục tiêu', `Mỗi người có 8000 LP. Bạn thắng khi LP của đối thủ về 0, hoặc khi đối thủ phải rút bài mà Deck đã hết.`],
-  ['Bản luật được dùng', `Game theo sách luật chính thức bản 8.0 (năm 2011), là bản cuối cùng của thời Synchro, và bỏ phần Xyz ra. Chọn bản này vì nó có đủ Fusion và Synchro, chưa có Pendulum hay Link, và không còn luật "priority" cho hiệu ứng Ignition vốn rất dễ gây tranh cãi. Tên và hiệu ứng lá bài theo bản chữ chính thức hiện hành.`],
+  ['Bản luật được dùng', `Game theo sách luật chính thức bản 8.0 (năm 2011), ngay lúc thời Synchro khép lại, và bỏ phần Xyz ra. Chọn bản này vì nó có đủ Fusion và Synchro, chưa có Pendulum hay Link, và không còn luật "priority" cho hiệu ứng Ignition vốn rất dễ gây tranh cãi. Tên và hiệu ứng lá bài theo bản chữ chính thức hiện hành.`],
   ['Một lượt', `1. Draw Phase: rút 1 lá.\n2. Standby Phase.\n3. Main Phase 1: Summon, Set, dùng Spell và hiệu ứng.\n4. Battle Phase: tấn công. Người đi trước không được đánh ở lượt đầu tiên.\n5. Main Phase 2: làm tiếp như Main Phase 1.\n6. End Phase: nếu trên tay có hơn 6 lá thì bỏ bớt còn 6.`],
   ['Summon quái thú', `Mỗi lượt chỉ được Normal Summon hoặc Set 1 lần.\nCấp 1 đến 4: không cần Tribute. Cấp 5 và 6: Tribute 1 quái thú. Cấp 7 trở lên: Tribute 2.\nQuái thú Set nằm úp ở Thế thủ, từ lượt sau mới lật lên được bằng Flip Summon.\nSpecial Summon thì không giới hạn số lần.`],
   ['Fusion Summon', `Cần 1 lá Spell như "Polymerization", quái thú Fusion trong Extra Deck, và đủ các nguyên liệu ghi trên lá đó ở trên tay hoặc trên Sân. Nguyên liệu vào Mộ, quái thú Fusion ra Sân.`],
@@ -11,5 +11,5 @@ export const RULES = [
   ['Chain', `Khi một lá được kích hoạt, đối thủ có thể đáp lại bằng Quick-Play Spell, Trap hoặc hiệu ứng nhanh. Các lá xếp chồng lên nhau rồi xử lý ngược từ lá cuối cùng về lá đầu tiên. Counter Trap thì chỉ Counter Trap khác mới đáp lại được.`],
   ['Damage Step', `Khi hai quái thú đang va chạm, chỉ dùng được những lá đổi ATK hoặc DEF, Counter Trap, và hiệu ứng ghi rõ dùng lúc này.`],
   ['Hỏi đáp lại', `Tự động: game chỉ hỏi khi việc đáp lại có ý nghĩa, như khi đối thủ kích hoạt bài, tấn công, Summon hay sắp hết lượt.\nLuôn hỏi: hỏi ở mọi thời điểm luật cho phép.\nKhông hỏi: bỏ qua hết, hữu ích khi bạn không có gì để dùng.`],
-  ['Ai đi trước', `Ván đầu do máy chọn ngẫu nhiên. Từ ván sau, người thua đi trước.`],
+  ['Ai đi trước', `Ván đầu do máy chọn ngẫu nhiên. Từ ván sau, người thua đi trước.\nNgười đi trước vẫn được rút 1 lá ở lượt đầu, đúng theo luật thời đó, và không được tấn công ở lượt đầu. Khi máy đấu thử, người đi trước thắng khoảng 55% số ván.`],
 ];

@@ -27,7 +27,7 @@ function closeSheet() { sheet = null; layer.innerHTML = ''; }
 
 // ---------- pages ----------
 const top = (t, back = 'home') => `<div class="top"><button class="btn sm" data-do="go" data-to="${back}">Quay lại</button><h2>${t}</h2></div>`;
-const deckTile = (d, on, act) => `<button class="deck${on ? ' on' : ''}" style="--dc:${d.color}" data-do="${act}" data-id="${d.id}">${art(d.main[0] === 'junk-synchron' ? 'junk-warrior' : d.id === 'rda' ? 'red-dragon-archfiend' : d.id === 'bw' ? 'blackwing-armor-master' : d.id === 'hero' ? 'elemental-hero-flame-wingman' : d.id === 'cyber' ? 'cyber-end-dragon' : d.main[0])}<div><b>${esc(d.name)}</b><small>${esc(d.sub)}</small>${STATS.win[d.id] ? `<small class="pct">Thắng ${STATS.win[d.id]}% khi máy đấu thử</small>` : ''}</div></button>`;
+const deckTile = (d, on, act) => `<button class="deck${on ? ' on' : ''}" style="--dc:${d.color}" data-do="${act}" data-id="${d.id}">${art(d.main[0] === 'junk-synchron' ? 'junk-warrior' : d.id === 'rda' ? 'red-dragon-archfiend' : d.id === 'bw' ? 'blackwing-armor-master' : d.id === 'hero' ? 'elemental-hero-flame-wingman' : d.id === 'cyber' ? 'cyber-end-dragon' : d.main[0])}<div><b>${esc(d.name)}</b><small>${esc(d.sub)}</small>${STATS.win[d.id] ? `<small class="pct">Thắng ${STATS.win[d.id].toLocaleString('vi-VN')}% khi máy đấu thử</small>` : ''}</div></button>`;
 const P = {
   home() {
     const nm = LS.get('name') || '', sv = LS.get('host'), so = LS.get('solo'), on = canOnline();
@@ -114,7 +114,7 @@ ${bar(op, 'op')}<div class="rows"><div class="row">${rev(B.sz).map(c => zone(c, 
 <div class="mid">${fz(op)}<div class="ph"><b>${PH[V.ph] || ''}</b><small>${V.over ? 'Ván đấu kết thúc' : V.tp === V.me ? 'Lượt của bạn' : `Lượt của ${esc(S.seats[V.tp].name)}`}</small></div>${fz(me)}</div>
 <div class="row">${A.mz.map(c => zone(c)).join('')}</div><div class="row">${A.sz.map(c => zone(c, 1)).join('')}</div></div>
 ${V.chain.length ? `<div class="chainbar">${V.chain.map((l, i) => `<span class="${l.p === me ? 'me' : ''}">Chain ${i + 1}: ${esc(CARDS[l.id].name)}</span>`).join('')}</div>` : ''}${bar(me, 'me')}
-${Array.isArray(A.hand) ? `<div class="hand" id="hand">${A.hand.map(c => `<button class="hc${cls(c.u)}" data-do="tap" data-u="${c.u}" aria-label="${esc(CARDS[c.id].name)}">${face(c.id)}</button>`).join('')}</div>` : ''}${askBox()}</div>`;
+${Array.isArray(A.hand) && !(V.req && ['cards', 'chain', 'trig'].includes(V.req.type) && !room.pend) ? `<div class="hand" id="hand">${A.hand.map(c => `<button class="hc${cls(c.u)}" data-do="tap" data-u="${c.u}" aria-label="${esc(CARDS[c.id].name)}">${face(c.id)}</button>`).join('')}</div>` : ''}${askBox()}</div>`;
 }
 const ACT = { ns: 'Normal Summon', set: 'Set úp ở Thế thủ', ssp: 'Special Summon', sst: 'Set úp', flip: 'Flip Summon', syn: 'Synchro Summon', atk: 'Tấn công' };
 function actLabel(a, c) { if (a.a === 'pos') return c && c.pos === 'atk' ? 'Chuyển sang Thế thủ' : 'Chuyển sang Thế công'; if (a.a === 'act') return a.label || 'Kích hoạt'; if (a.a === 'ns' && CARDS[a.id].level >= 5) return 'Normal Summon (cần Tribute nếu lá không miễn)'; return ACT[a.a]; }

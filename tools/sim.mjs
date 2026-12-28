@@ -4,7 +4,7 @@ export function play(a, b, seed, first, opt = {}) {
   while (!r.done) { const q = r.value; if (++n > 20000) throw new Error('too many steps ' + q.type); r = g.next(ai[q.p].answer(d, q)); }
   return { ...d.over, turns: d.turn, steps: n, d };
 }
-if (process.argv[1].endsWith('sim.mjs')) {
+if (process.argv[1] && process.argv[1].endsWith('sim.mjs')) {
   const N = +process.argv[2] || 20, only = process.argv[3], ids = DECKS.map(x => x.id), W = {}, wins = {}, games = {}; let f = 0, tot = 0, turns = 0, why = {}, err = {}, ff = 0;
   for (const x of DECKS) if (x.main.length !== 40) console.log(x.id, x.main.length);
   for (let i = 0; i < DECKS.length; i++) for (let j = i + 1; j < DECKS.length; j++) {
