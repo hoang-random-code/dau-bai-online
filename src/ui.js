@@ -51,7 +51,7 @@ function lobby(S) {
   const seat = p => { const s = S.seats[p]; if (!s) return `<div class="seat"><b>Đang chờ bạn</b><small>Gửi link để mời</small></div>`; const dn = s.deck && s.deck !== 'chosen' ? DECKS.find(d => d.id === s.deck).name : s.deck ? 'Đã chọn bộ bài' : 'Đang chọn bộ bài'; return `<div class="seat${s.ready ? ' ok' : ''}"><b>${esc(s.name)}${p === me ? ' (bạn)' : ''}</b><small>${p !== me && !s.on ? 'Mất kết nối' : esc(dn)}</small><small style="display:block">${s.ready ? 'Sẵn sàng' : 'Chưa sẵn sàng'}</small></div>`; };
   const net = solo ? '' : `<small><span class="dot${room.up ? ' on' : ''}"></span>${room.up ? 'Đã kết nối' : 'Đang kết nối…'}</small>`;
   return `<div class="page"><div class="top"><button class="btn sm" data-do="leave">Rời phòng</button><h2>${solo ? 'Đấu với máy' : 'Phòng đấu'}</h2>${net}</div>
-${host ? `<div class="panel"><b>Link mời bạn bè</b><div class="link"><input id="lk" readonly value="${esc(inviteUrl())}"><button class="btn go" data-do="copy">Chép link</button></div>${navigator.share ? '<button class="btn wide" style="margin-top:8px" data-do="share">Gửi qua ứng dụng khác</button>' : ''}<p class="foot" style="margin:10px 0 0">Bạn của bạn mở link là vào phòng, không cần tài khoản. Hãy giữ trang này mở trong lúc chơi, vì ván đấu chạy trên máy bạn.</p></div>` : ''}
+${slow()}${host ? `<div class="panel"><b>Link mời bạn bè</b><div class="link"><input id="lk" readonly value="${esc(inviteUrl())}"><button class="btn go" data-do="copy">Chép link</button></div>${navigator.share ? '<button class="btn wide" style="margin-top:8px" data-do="share">Gửi qua ứng dụng khác</button>' : ''}<p class="foot" style="margin:10px 0 0">Bạn của bạn mở link là vào phòng, không cần tài khoản. Hãy giữ trang này mở trong lúc chơi, vì ván đấu chạy trên máy bạn.</p></div>` : ''}
 <div class="seats">${seat(0)}${seat(1)}</div>${S.score[0] + S.score[1] ? `<p style="text-align:center;font-weight:700">Tỷ số ${S.score[0]} : ${S.score[1]}</p>` : ''}
 ${my ? `<h3 style="margin:18px 0 10px">Chọn bộ bài của bạn</h3><div class="decks">${DECKS.map(d => deckTile(d, my.deck === d.id, 'pickdeck')).join('')}</div>
 ${solo ? `<h3 style="margin:18px 0 10px">Bộ bài của máy</h3><select id="foe" aria-label="Bộ bài của máy"><option value="">Ngẫu nhiên</option>${DECKS.map(d => `<option value="${d.id}" ${room.foeDeck === d.id ? 'selected' : ''}>${esc(d.name)}</option>`).join('')}</select>` : ''}
@@ -143,13 +143,14 @@ let redeck = false;
 function render() {
   const hs = $('#hand') ? $('#hand').scrollLeft : 0, y = window.scrollY, ae = document.activeElement && document.activeElement.id;
   if (!room) { app.innerHTML = (P[page] || P.home)(); return; }
-  S = room.snap(); if (!S) { app.innerHTML = `<div class="page"><div class="top"><button class="btn sm" data-do="leave">Rời phòng</button><h2>Đang vào phòng</h2></div><div class="panel"><p><span class="dot${room.up ? ' on' : ''}"></span>${room.up ? 'Đã có mạng, đang tìm máy của chủ phòng.' : 'Đang kết nối…'}</p><p>Nếu chờ lâu, hãy nhắn chủ phòng mở lại trang game.</p></div></div>`; return; }
+  S = room.snap(); if (!S) { app.innerHTML = `<div class="page"><div class="top"><button class="btn sm" data-do="leave">Rời phòng</button><h2>Đang vào phòng</h2></div><div class="panel"><p><span class="dot${room.up ? ' on' : ''}"></span>${room.up ? 'Đã có mạng, đang tìm máy của chủ phòng.' : 'Đang kết nối…'}</p>${slow()}<p>Nếu chờ lâu, hãy nhắn chủ phòng mở lại trang game.</p></div></div>`; return; }
   V = S.view; if (S.st === 'lobby' || !V || (redeck && S.st === 'over')) { app.innerHTML = lobby(S); lastLog = 0; window.scrollTo(0, y); return; }
   redeck = false; app.innerHTML = duel(); if ($('#hand')) $('#hand').scrollLeft = hs; news(); if (sheet && sheet[0] === 'c' && V.req) { /* keep the open card, refresh its buttons */ const u = +sheet.slice(1); if (find(u)) cardSheet(u); else closeSheet(); }
 }
 let rq = 0; const later = () => { if (!rq) rq = requestAnimationFrame(() => { rq = 0; render(); }); };
 function send(i) { closeSheet(); const r = S.rq; if (!V.req) return; room.answer(r, i); later(); }
-function setRoom(r) { room = r; lastLog = 0; toasts = []; r.onSay = (p, s) => { const N = names(); $('#say').innerHTML = `<div class="say">${esc(N[p])}: ${esc(s)}</div>`; clearTimeout(said); said = setTimeout(() => { $('#say').innerHTML = ''; }, 3500); }; }
+const slow = () => room && !room.solo && !room.up && Date.now() - room.t0 > 9000 ? '<p class="warn">Chưa kết nối được. Thử đổi từ Wi-Fi sang 4G hoặc ngược lại, tắt trình chặn quảng cáo, rồi tải lại trang.</p>' : '';
+function setRoom(r) { room = r; r.t0 = Date.now(); setTimeout(() => { if (room === r) later(); }, 9500); lastLog = 0; toasts = []; r.onSay = (p, s) => { const N = names(); $('#say').innerHTML = `<div class="say">${esc(N[p])}: ${esc(s)}</div>`; clearTimeout(said); said = setTimeout(() => { $('#say').innerHTML = ''; }, 3500); }; }
 const myName = () => { const v = $('#name') ? $('#name').value.trim() : LS.get('name'); if (v) LS.set('name', v); return v || ''; };
 const go = p => { page = p; render(); window.scrollTo(0, 0); };
 
