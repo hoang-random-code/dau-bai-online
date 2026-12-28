@@ -1,0 +1,15 @@
+export const RULES = [
+  ['Mục tiêu', `Mỗi người có 8000 LP. Bạn thắng khi LP của đối thủ về 0, hoặc khi đối thủ phải rút bài mà Deck đã hết.`],
+  ['Bản luật được dùng', `Game theo sách luật chính thức bản 8.0 (năm 2011), là bản cuối cùng của thời Synchro, và bỏ phần Xyz ra. Chọn bản này vì nó có đủ Fusion và Synchro, chưa có Pendulum hay Link, và không còn luật "priority" cho hiệu ứng Ignition vốn rất dễ gây tranh cãi. Tên và hiệu ứng lá bài theo bản chữ chính thức hiện hành.`],
+  ['Một lượt', `1. Draw Phase: rút 1 lá.\n2. Standby Phase.\n3. Main Phase 1: Summon, Set, dùng Spell và hiệu ứng.\n4. Battle Phase: tấn công. Người đi trước không được đánh ở lượt đầu tiên.\n5. Main Phase 2: làm tiếp như Main Phase 1.\n6. End Phase: nếu trên tay có hơn 6 lá thì bỏ bớt còn 6.`],
+  ['Summon quái thú', `Mỗi lượt chỉ được Normal Summon hoặc Set 1 lần.\nCấp 1 đến 4: không cần Tribute. Cấp 5 và 6: Tribute 1 quái thú. Cấp 7 trở lên: Tribute 2.\nQuái thú Set nằm úp ở Thế thủ, từ lượt sau mới lật lên được bằng Flip Summon.\nSpecial Summon thì không giới hạn số lần.`],
+  ['Fusion Summon', `Cần 1 lá Spell như "Polymerization", quái thú Fusion trong Extra Deck, và đủ các nguyên liệu ghi trên lá đó ở trên tay hoặc trên Sân. Nguyên liệu vào Mộ, quái thú Fusion ra Sân.`],
+  ['Synchro Summon', `Cần 1 Tuner và 1 hoặc nhiều quái thú không phải Tuner, tất cả đang ngửa trên Sân của bạn. Tổng Cấp phải đúng bằng Cấp của quái thú Synchro. Đưa các quái thú đó vào Mộ rồi gọi quái thú Synchro từ Extra Deck, không cần Spell. Khi làm được, nút Synchro Summon sẽ hiện ra.`],
+  ['Ritual Summon', `Cần Ritual Spell và quái thú Ritual đều ở trên tay, rồi Tribute quái thú có tổng Cấp đủ như lá Spell yêu cầu.`],
+  ['Chiến đấu', `Đánh vào quái thú Thế công: so ATK với ATK. Bên thấp hơn bị phá hủy và chủ của nó mất LP bằng phần chênh lệch. Bằng nhau thì cả hai bị phá hủy.\nĐánh vào quái thú Thế thủ: so ATK với DEF. ATK cao hơn thì phá hủy được nhưng không gây sát thương; ATK thấp hơn thì người tấn công mất phần chênh lệch.\nĐối thủ không có quái thú thì được tấn công trực tiếp.`],
+  ['Spell và Trap', `Spell dùng được ngay trong Main Phase của bạn. Quick-Play Spell dùng được cả lúc khác, và cả trong lượt đối thủ nếu đã Set từ trước.\nTrap phải Set trước, từ lượt sau mới kích hoạt được.\nCả hai người chơi cộng lại chỉ có 1 Field Spell ngửa: lá mới vào thì lá cũ bị phá hủy.`],
+  ['Chain', `Khi một lá được kích hoạt, đối thủ có thể đáp lại bằng Quick-Play Spell, Trap hoặc hiệu ứng nhanh. Các lá xếp chồng lên nhau rồi xử lý ngược từ lá cuối cùng về lá đầu tiên. Counter Trap thì chỉ Counter Trap khác mới đáp lại được.`],
+  ['Damage Step', `Khi hai quái thú đang va chạm, chỉ dùng được những lá đổi ATK hoặc DEF, Counter Trap, và hiệu ứng ghi rõ dùng lúc này.`],
+  ['Hỏi đáp lại', `Tự động: game chỉ hỏi khi việc đáp lại có ý nghĩa, như khi đối thủ kích hoạt bài, tấn công, Summon hay sắp hết lượt.\nLuôn hỏi: hỏi ở mọi thời điểm luật cho phép.\nKhông hỏi: bỏ qua hết, hữu ích khi bạn không có gì để dùng.`],
+  ['Ai đi trước', `Ván đầu do máy chọn ngẫu nhiên. Từ ván sau, người thua đi trước.`],
+];
